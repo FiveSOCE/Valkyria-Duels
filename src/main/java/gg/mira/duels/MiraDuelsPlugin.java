@@ -20,7 +20,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-public final class MiraDuelsPlugin extends JavaPlugin implements Listener, CommandExecutor, TabCompleter {
+public class MiraDuelsPlugin extends JavaPlugin implements Listener, CommandExecutor, TabCompleter {
     private final Map<UUID, Challenge> challenges = new HashMap<>();
     private final Map<UUID, Duel> active = new HashMap<>();
     private MiraCore core;
@@ -40,7 +40,7 @@ public final class MiraDuelsPlugin extends JavaPlugin implements Listener, Comma
         register("duel");
         register("duelsadmin");
         getServer().getPluginManager().registerEvents(this, this);
-        core.modules().register(this, "MiraDuels");
+        core.modules().register(this, "ValkyriaDuels");
     }
 
     private void register(String name) {
@@ -52,7 +52,7 @@ public final class MiraDuelsPlugin extends JavaPlugin implements Listener, Comma
 
     @Override
     public void onDisable() {
-        for (Duel duel : new HashSet<>(active.values())) finish(duel, null, "&cDuel cancelled because MiraDuels disabled.");
+        for (Duel duel : new HashSet<>(active.values())) finish(duel, null, "&cDuel cancelled because ValkyriaDuels disabled.");
         active.clear();
         challenges.clear();
         if (core != null) core.modules().unregister(this);

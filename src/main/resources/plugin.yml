@@ -1,6 +1,7 @@
-name: MiraDuels
+name: ValkyriaDuels
+provides: [MiraDuels]
 version: ${version}
-main: gg.mira.duels.MiraDuelsPlugin
+main: gg.valkyria.duels.ValkyriaDuelsPlugin
 api-version: '1.21'
 author: FiveSOCE
 description: Restorable 1v1 duels using staff-configured kits and arena spawns.
@@ -19,3 +20,11 @@ permissions:
     default: true
   miraduels.admin:
     default: op
+  valkyriaduels.use:
+    default: false
+    children:
+      miraduels.use: true
+  valkyriaduels.admin:
+    default: false
+    children:
+      miraduels.admin: true
