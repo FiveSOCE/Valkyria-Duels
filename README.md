@@ -7,9 +7,9 @@ Restorable 1v1 duels using staff-configured kits and arena spawns.
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraDuels_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Duels/releases/download/dev-1.18.2/MiraDuels_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaDuels_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Duels/actions) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaDuels_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Duels/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaDuels_1.21.11-26.3.jar) |
 
-**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
+**Build status:** Modern build passed ([CI run 46897606053](https://github.com/FiveSOCE/Valkyria-Duels/actions/runs/46897606053)), source `ac834ca33e8914dfbf5434dc02b24864e54323c5`. Published JAR SHA-256: `25d5754aa5173abd155d63b8549672472fd7efe2485271e8c4a5fbfaf3facdc7`. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
