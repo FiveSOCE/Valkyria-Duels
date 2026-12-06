@@ -131,7 +131,7 @@ public class MiraDuelsPlugin extends JavaPlugin implements Listener, CommandExec
     private void start(Player one, Player two, String kit) {
         PlayerState stateOne = PlayerState.capture(one);
         PlayerState stateTwo = PlayerState.capture(two);
-        Duel duel = new Duel(UUID.randomUUID(), one.getUniqueId(), two.getUniqueId(), kit, stateOne, stateTwo);
+        Duel duel = new Duel(UUID.randomUUID(), one.getUniqueId(), two.getUniqueId(), kit, stateOne, stateTwo, System.currentTimeMillis());
         active.put(one.getUniqueId(), duel);
         active.put(two.getUniqueId(), duel);
 
@@ -340,8 +340,18 @@ public class MiraDuelsPlugin extends JavaPlugin implements Listener, CommandExec
         return values.stream().filter(v -> v.toLowerCase(Locale.ROOT).startsWith(lower)).distinct().sorted().toList();
     }
 
+    /** Read-only live duel snapshot for optional sidebar consumers. */
+    public Map<String,String> scoreboardSnapshot(UUID player) {
+        Duel duel = active.get(player);
+        if (duel == null) return Map.of();
+        UUID opponent = duel.one().equals(player) ? duel.two() : duel.one();
+        Player online = Bukkit.getPlayer(opponent);
+        return Map.of("duel_active","true","duel_opponent",online == null ? "Unknown" : online.getName(),
+                "duel_kit",duel.kit(),"duel_duration",Long.toString(Math.max(0,(System.currentTimeMillis()-duel.startedAt())/1000))+"s");
+    }
+
     private record Challenge(UUID challenger, UUID target, String kit, long expiresAt) {}
-    private record Duel(UUID id, UUID one, UUID two, String kit, PlayerState stateOne, PlayerState stateTwo) {}
+    private record Duel(UUID id, UUID one, UUID two, String kit, PlayerState stateOne, PlayerState stateTwo, long startedAt) {}
 
     private record PlayerState(ItemStack[] storage, ItemStack[] armor, ItemStack offhand, Location location,
                                GameMode gameMode, double health, int food, float saturation, int level, float exp) {
