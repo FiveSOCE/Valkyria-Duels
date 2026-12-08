@@ -9,7 +9,7 @@ Restorable 1v1 duels using staff-configured kits and arena spawns.
 | **Paper 1.18.2** | 17 | `MiraDuels_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Duels/releases/download/dev-1.18.2/MiraDuels_1.18.2.jar) |
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaDuels_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Duels/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaDuels_1.21.11-26.3.jar) |
 
-**Build status:** Modern build passed ([CI run 46897606053](https://github.com/FiveSOCE/Valkyria-Duels/actions/runs/46897606053)), source `ac834ca33e8914dfbf5434dc02b24864e54323c5`. Published JAR SHA-256: `25d5754aa5173abd155d63b8549672472fd7efe2485271e8c4a5fbfaf3facdc7`. In-game testing remains outstanding.
+**Build status:** Source `95d3636a` passed [CI run 47677015082](https://github.com/FiveSOCE/Valkyria-Duels/actions/runs/47677015082); published asset SHA-256: `c143eea3fa2c883193f0a39215a033a948506d11161abb201ed2e012c79bbf88`.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -59,3 +59,8 @@ SHA-256: `8e973e587e5c9a1d87fe1cbdf95b12953f6957682dd28f4464b5c0e7ece0e505`
 ## Modern installation
 
 Fresh Valkyria data directory; no automatic legacy data import. Legacy API and permission compatibility remain during the coordinated rebrand. Never install both JARs.
+
+
+## Latest modern update
+
+The scoreboard integration exposes scoreboardSnapshot(UUID) with active duel state, opponent, kit and duration.
